@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Will You Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: only light;
+        --magenta: #7b1f5b;
+        --pink: #f7a1c4;
+        --peach: #ffc3a0;
+        --gold: #f7d27e;
+        --glass: rgba(255, 255, 255, 0.16);
+        --glass-strong: rgba(255, 255, 255, 0.28);
+        --stroke: rgba(255, 255, 255, 0.35);
+        --shadow: 0 30px 90px rgba(63, 11, 44, 0.45);
+        --glow: 0 0 40px rgba(247, 210, 126, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+        background: #0c0310;
+        overflow: hidden;
+        color: #fff;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+
+      .mesh {
+        position: fixed;
+        inset: -20% -10% -10% -10%;
+        background: radial-gradient(circle at 15% 20%, rgba(247, 161, 196, 0.7), transparent 45%),
+          radial-gradient(circle at 80% 25%, rgba(255, 195, 160, 0.65), transparent 40%),
+          radial-gradient(circle at 30% 80%, rgba(123, 31, 91, 0.8), transparent 45%),
+          radial-gradient(circle at 85% 80%, rgba(247, 210, 126, 0.5), transparent 40%);
+        filter: blur(30px) saturate(120%);
+        animation: meshFloat 22s ease-in-out infinite alternate;
+        z-index: 0;
+      }
+
+      .mesh::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05), transparent 60%);
+        mix-blend-mode: screen;
+      }
+
+      @keyframes meshFloat {
+        0% {
+          transform: translate3d(-2%, -2%, 0) scale(1.05);
+        }
+        50% {
+          transform: translate3d(1%, 3%, 0) scale(1.08);
+        }
+        100% {
+          transform: translate3d(2%, -3%, 0) scale(1.03);
+        }
+      }
+
+      canvas#particles {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .card {
+        position: relative;
+        z-index: 2;
+        width: min(90vw, 760px);
+        padding: clamp(2.2rem, 4vw, 3.5rem);
+        border-radius: 32px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.05));
+        border: 1px solid var(--stroke);
+        backdrop-filter: blur(22px) saturate(140%);
+        box-shadow: var(--shadow);
+        transform-style: preserve-3d;
+        transition: transform 0.2s ease, opacity 0.8s ease;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        pointer-events: none;
+      }
+
+      .card__sparkle {
+        position: absolute;
+        inset: 0;
+        border-radius: 32px;
+        background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.2), transparent 45%);
+        mix-blend-mode: screen;
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .headline {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(2.8rem, 5vw, 4.8rem);
+        margin: 0 0 1rem;
+        text-align: center;
+        letter-spacing: 1px;
+      }
+
+      .question {
+        font-size: clamp(1.6rem, 3vw, 2.6rem);
+        text-align: center;
+        margin: 0 0 1.5rem;
+        font-weight: 600;
+        background: linear-gradient(120deg, #fff5d1, #f7d27e 35%, #f7a1c4 70%, #fff5d1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: var(--glow);
+      }
+
+      .copy {
+        text-align: center;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.84);
+        margin: 0 auto 2rem;
+        max-width: 560px;
+      }
+
+      .actions {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .btn {
+        position: relative;
+        padding: 0.9rem 1.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        z-index: 2;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 10px 30px rgba(247, 210, 126, 0.25);
+      }
+
+      .btn--yes {
+        background: linear-gradient(120deg, rgba(247, 210, 126, 0.85), rgba(247, 161, 196, 0.85));
+        color: #4b1230;
+        border: none;
+        z-index: 4;
+      }
+
+      .btn--no {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        z-index: 3;
+      }
+
+      .btn--no.is-running {
+        animation: wiggle 0.5s ease-in-out infinite;
+      }
+
+      @keyframes wiggle {
+        0% {
+          transform: rotate(-2deg) translateZ(0);
+        }
+        50% {
+          transform: rotate(2deg) translateZ(0);
+        }
+        100% {
+          transform: rotate(-1deg) translateZ(0);
+        }
+      }
+
+      .finale {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at center, rgba(255, 255, 255, 0.18), transparent 60%);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+        transition: opacity 1s ease;
+      }
+
+      .finale.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .finale__text {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(2.6rem, 7vw, 5.2rem);
+        text-align: center;
+        color: #fff6d6;
+        text-shadow: 0 0 30px rgba(247, 210, 126, 0.75), 0 0 80px rgba(247, 161, 196, 0.55);
+        padding: 0 1rem;
+      }
+
+      .shockwave {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
+        background: radial-gradient(circle at center, rgba(255, 255, 255, 0.45), transparent 55%);
+        opacity: 0;
+      }
+
+      .shockwave.active {
+        animation: shock 1.2s ease-out forwards;
+      }
+
+      @keyframes shock {
+        0% {
+          transform: scale(0.2);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.8);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 1.4rem;
+        }
+
+        .card {
+          padding: 2rem 1.6rem 2.4rem;
+        }
+
+        .actions {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mesh" aria-hidden="true"></div>
+    <canvas id="particles"></canvas>
+
+    <main class="card" id="proposalCard">
+      <div class="card__sparkle" aria-hidden="true"></div>
+      <h1 class="headline">My Dearest</h1>
+      <p class="question">Will you be my Valentine?</p>
+      <p class="copy">
+        Tonight feels like a film score written for us. Every heartbeat is a
+        drumroll, every breath a vow. Say yes, and let me plan a night worthy of
+        the way you light up my world.
+      </p>
+      <div class="actions" id="actions">
+        <button class="btn btn--yes" id="yesBtn" type="button">YES</button>
+        <button class="btn btn--no" id="noBtn" type="button">NO</button>
+      </div>
+    </main>
+
+    <div class="finale" id="finale">
+      <div class="finale__text">I KNEW IT! ❤️ (Date Night is on me!)</div>
+    </div>
+    <div class="shockwave" id="shockwave" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script>
+      const card = document.getElementById("proposalCard");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const finale = document.getElementById("finale");
+      const shockwave = document.getElementById("shockwave");
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+
+      const state = {
+        mouse: { x: window.innerWidth / 2, y: window.innerHeight / 2 },
+        noPos: { x: 0, y: 0 },
+        noVel: { x: 0, y: 0 },
+        yesPos: { x: 0, y: 0 },
+        yesVel: { x: 0, y: 0 },
+        running: false,
+        lastTime: 0,
+      };
+
+      const noTexts = ["Are you sure?", "Really?", "Don't do this!", "I'll cry!"];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function initPositions() {
+        const yesRect = yesBtn.getBoundingClientRect();
+        const noRect = noBtn.getBoundingClientRect();
+        state.yesPos.x = yesRect.left + yesRect.width / 2;
+        state.yesPos.y = yesRect.top + yesRect.height / 2;
+        state.noPos.x = noRect.left + noRect.width / 2;
+        state.noPos.y = noRect.top + noRect.height / 2;
+      }
+
+      function clamp(value, min, max) {
+        return Math.min(Math.max(value, min), max);
+      }
+
+      function updateNoButton(dt) {
+        const dx = state.noPos.x - state.mouse.x;
+        const dy = state.noPos.y - state.mouse.y;
+        const dist = Math.hypot(dx, dy);
+        const fleeRadius = 150;
+
+        if (dist < fleeRadius) {
+          state.running = true;
+          const force = (fleeRadius - dist) / fleeRadius;
+          const angle = Math.atan2(dy, dx);
+          state.noVel.x += Math.cos(angle) * force * 700 * dt;
+          state.noVel.y += Math.sin(angle) * force * 700 * dt;
+        } else {
+          state.running = false;
+        }
+
+        // Damping
+        state.noVel.x *= 0.9;
+        state.noVel.y *= 0.9;
+
+        state.noPos.x += state.noVel.x * dt;
+        state.noPos.y += state.noVel.y * dt;
+
+        const bounds = noBtn.getBoundingClientRect();
+        const pad = 20;
+        const minX = pad + bounds.width / 2;
+        const maxX = window.innerWidth - pad - bounds.width / 2;
+        const minY = pad + bounds.height / 2;
+        const maxY = window.innerHeight - pad - bounds.height / 2;
+        state.noPos.x = clamp(state.noPos.x, minX, maxX);
+        state.noPos.y = clamp(state.noPos.y, minY, maxY);
+
+        const translateX = state.noPos.x - (bounds.left + bounds.width / 2);
+        const translateY = state.noPos.y - (bounds.top + bounds.height / 2);
+        noBtn.style.transform = `translate(${translateX}px, ${translateY}px)`;
+        noBtn.classList.toggle("is-running", state.running);
+      }
+
+      function updateYesButton(dt) {
+        const dx = state.mouse.x - state.yesPos.x;
+        const dy = state.mouse.y - state.yesPos.y;
+        const dist = Math.hypot(dx, dy);
+        const maxMove = 0.08;
+
+        if (dist > 4) {
+          state.yesVel.x += dx * maxMove * dt;
+          state.yesVel.y += dy * maxMove * dt;
+        }
+
+        state.yesVel.x *= 0.92;
+        state.yesVel.y *= 0.92;
+
+        state.yesPos.x += state.yesVel.x * dt * 60;
+        state.yesPos.y += state.yesVel.y * dt * 60;
+
+        const bounds = yesBtn.getBoundingClientRect();
+        const pad = 24;
+        const minX = pad + bounds.width / 2;
+        const maxX = window.innerWidth - pad - bounds.width / 2;
+        const minY = pad + bounds.height / 2;
+        const maxY = window.innerHeight - pad - bounds.height / 2;
+        state.yesPos.x = clamp(state.yesPos.x, minX, maxX);
+        state.yesPos.y = clamp(state.yesPos.y, minY, maxY);
+
+        const translateX = state.yesPos.x - (bounds.left + bounds.width / 2);
+        const translateY = state.yesPos.y - (bounds.top + bounds.height / 2);
+        yesBtn.style.transform = `translate(${translateX}px, ${translateY}px)`;
+      }
+
+      function animateButtons(timestamp) {
+        if (!state.lastTime) state.lastTime = timestamp;
+        const dt = (timestamp - state.lastTime) / 1000;
+        state.lastTime = timestamp;
+
+        updateNoButton(dt);
+        updateYesButton(dt);
+
+        requestAnimationFrame(animateButtons);
+      }
+
+      function tiltCard(event) {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -8;
+        const rotateY = ((x / rect.width) - 0.5) * 8;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      }
+
+      function resetTilt() {
+        card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+      }
+
+      function setupParticles() {
+        resizeCanvas();
+        const hearts = Array.from({ length: 80 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 3 + 1,
+          speed: Math.random() * 0.6 + 0.2,
+          drift: Math.random() * 0.6 - 0.3,
+          alpha: Math.random() * 0.7 + 0.2,
+        }));
+
+        function drawHeart(x, y, size, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(size, size);
+          ctx.beginPath();
+          ctx.moveTo(0, 0.3);
+          ctx.bezierCurveTo(-0.5, -0.2, -0.5, -0.8, 0, -0.6);
+          ctx.bezierCurveTo(0.5, -0.8, 0.5, -0.2, 0, 0.3);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          hearts.forEach((particle) => {
+            particle.y -= particle.speed;
+            particle.x += particle.drift;
+            if (particle.y < -10) {
+              particle.y = canvas.height + 10;
+              particle.x = Math.random() * canvas.width;
+            }
+            if (particle.x < -10 || particle.x > canvas.width + 10) {
+              particle.x = Math.random() * canvas.width;
+            }
+            drawHeart(particle.x, particle.y, particle.radius, particle.alpha);
+          });
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+
+      function randomNoText() {
+        const pick = noTexts[Math.floor(Math.random() * noTexts.length)];
+        noBtn.textContent = pick;
+      }
+
+      function handleYes() {
+        if (window.confetti) {
+          window.confetti({
+            particleCount: 220,
+            spread: 90,
+            startVelocity: 45,
+            origin: { y: 0.6 },
+          });
+          setTimeout(() =>
+            window.confetti({
+              particleCount: 180,
+              spread: 120,
+              startVelocity: 35,
+              origin: { y: 0.5 },
+            }),
+          200);
+        }
+
+        card.style.opacity = "0";
+        card.style.pointerEvents = "none";
+        finale.classList.add("show");
+        shockwave.classList.add("active");
+        setTimeout(() => shockwave.classList.remove("active"), 1200);
+      }
+
+      noBtn.addEventListener("mouseenter", randomNoText);
+      noBtn.addEventListener("touchstart", (event) => {
+        event.preventDefault();
+        alert("Error: You love me too much to click this.");
+      });
+      noBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        alert("Error: You love me too much to click this.");
+      });
+
+      yesBtn.addEventListener("click", handleYes);
+
+      window.addEventListener("mousemove", (event) => {
+        state.mouse.x = event.clientX;
+        state.mouse.y = event.clientY;
+      });
+
+      window.addEventListener("touchmove", (event) => {
+        if (!event.touches[0]) return;
+        state.mouse.x = event.touches[0].clientX;
+        state.mouse.y = event.touches[0].clientY;
+      });
+
+      card.addEventListener("mousemove", tiltCard);
+      card.addEventListener("mouseleave", resetTilt);
+      card.addEventListener("touchend", resetTilt);
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        initPositions();
+      });
+
+      resizeCanvas();
+      setupParticles();
+      requestAnimationFrame(() => {
+        initPositions();
+        requestAnimationFrame(animateButtons);
+      });
+    </script>
+  </body>
+</html>
